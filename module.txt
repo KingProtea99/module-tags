@@ -4,7 +4,9 @@ name tags
 version 0.2.0
 engine 0.9
 title Gameplay tags
-summary Hierarchical tag ids interned at match start, counted grants and can-act checks
+summary Hierarchical tags for character states, such as State.Stunned
+category combat
+features Ask about a whole branch of tags | Counts each source of a tag | Checks what a character may do
 tags gameplay combat
 icon gameplay
 requires
