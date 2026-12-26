@@ -1,8 +1,8 @@
 # Gameplay tags
 
-Hierarchical names such as `State.Stunned` turned into small integer ids when a match starts, plus counted grants. Use them for "can this pawn act?" checks and for finding effects ("everything under `State`"). Part of the combat set (`tags`, `stats`, `effects`, `health`).
+Names for what is true of a character now, in a tree: `State.Stunned.Frozen` is also `State.Stunned`. Use them for "can this pawn act?" checks and for finding effects ("everything under `State`"). Part of the combat set (`tags`, `stats`, `effects`, `health`).
 
-- Version 0.2.0, engine 0.9, no required modules
+- Version 0.2.1, engine 0.9, no required modules
 - Match setup data: `tags::Registry` (not a field; rebuild it from the same name list at match start)
 - State: `tags::TagCounts` (one `u8` per tag id)
 - Simulation: `sim/Tags.h`
@@ -15,6 +15,7 @@ Hierarchical names such as `State.Stunned` turned into small integer ids when a 
 
 ## How it works
 
+- Names become small integer ids when a match starts, and each grant is counted.
 - `Registry::build(names, n)` interns every name **and its parents** in sorted order, so a parent has a smaller id than its children and every peer gets the same ids whatever order the list had. Limit: 63 tags, 47 characters per name. No allocation.
 - A grant counts for the tag and all its parents: while `State.Stunned` is granted, `has(State)` is true. Two sources need two `remove` calls.
 - Id 0 means "no tag".
@@ -50,4 +51,5 @@ if (tags::allows(pawn.tags, required, nRequired, blocked, nBlocked)) { /* can ac
 
 ## Version history
 
+- 0.2.1: short summary, features, Korean text, cover and demo clip for the registry site
 - 0.2.0: demo in the editor (`editor/`)

@@ -1,12 +1,14 @@
 # MealKit source module (docs/MODULES.md in the engine). Read by the engine build and tools\module.ps1.
 @format module 1
 name tags
-version 0.2.0
+version 0.2.1
 engine 0.9
 title Gameplay tags
 summary Hierarchical tags for character states, such as State.Stunned
 category combat
 features Ask about a whole branch of tags | Counts each source of a tag | Checks what a character may do
+summary.ko State.Stunned처럼 계층이 있는 캐릭터 상태 태그
+features.ko 상위 태그로 한 번에 확인 | 태그를 준 출처 수 세기 | 할 수 있는 행동 확인
 tags gameplay combat
 icon gameplay
 requires
