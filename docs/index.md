@@ -20,6 +20,21 @@ Names for what is true of a character now, in a tree: `State.Stunned.Frozen` is 
 - A grant counts for the tag and all its parents: while `State.Stunned` is granted, `has(State)` is true. Two sources need two `remove` calls.
 - Id 0 means "no tag".
 
+## Designer surface
+
+Registers no system: tags are names that code asks about ("may this character act?"). The words `from` and `also` of a flow row are something else: names the game gives its objects. Status effects a designer can use come with `effects`; `tools/kit.ps1 add combat` adds both.
+
+| | |
+|---|---|
+| Attaches to | nothing by itself (`game.compose` can't `use` it); `effects` uses it on the kinds it is on |
+| Numbers | none |
+| Rows | none |
+| Scene objects | none |
+| Events | none |
+| Actions | none |
+| UI bindings | none |
+| Rule conditions and effects | none |
+
 ## Adding
 
 ```
